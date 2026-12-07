@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the example env file in git
+!.env.example
+
+# local deploy bundles and build cache
+app.tgz
+*.tgz
+tsconfig.tsbuildinfo

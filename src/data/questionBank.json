@@ -1,0 +1,1122 @@
+[
+{
+"company_type": "any",
+"round": "intro",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Tell me about yourself and walk me through your background.",
+"probes": null,
+"source": "TCS, Razorpay HM, Accenture HR"
+},
+{
+"company_type": "any",
+"round": "intro",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Why are you looking for this role, and why this kind of company?",
+"probes": null,
+"source": "Razorpay intern HM, TCS"
+},
+{
+"company_type": "any",
+"round": "intro",
+"role": "any",
+"level": "fresher",
+"difficulty": null,
+"question": "What was your role in your final-year project and what did you learn?",
+"probes": null,
+"source": "Cognizant, TCS"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Walk me through [project] end to end: what problem it solved and who used it.",
+"probes": "Scope, communication",
+"source": "Ashby, Freshworks, Razorpay"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Draw or describe the architecture of [project]. What talks to what?",
+"probes": "Depth, system thinking",
+"source": "Freshworks R3, Razorpay intern R2"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Why did you choose [tech A] over [alternative] in [project]?",
+"probes": "Trade-off reasoning",
+"source": "PhonePe HLD, Razorpay intern R2"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What was the hardest bug or challenge in [project], and how did you find it?",
+"probes": "Ownership, debugging",
+"source": "Razorpay frontend"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What was your exact contribution versus the team's in [project]?",
+"probes": "Honesty, ownership",
+"source": "Ashby, Cognizant"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "How did you test [project]? What breaks first if traffic grows 10x or 100x?",
+"probes": "Reliability, scale",
+"source": "Postman HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What would you do differently in [project] with more time or a real database?",
+"probes": "Reflection",
+"source": "Flipkart, Postman HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Which feature of [project] are you not proud of?",
+"probes": "Self-awareness",
+"source": "Razorpay frontend HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What does a normal day look like in your current team, and what do you own?",
+"probes": "Ownership",
+"source": "Razorpay frontend HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Describe one feature you shipped: the requirement, your design, and the impact in numbers.",
+"probes": "Impact",
+"source": "Microsoft AA round"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Tell me about a time you chose a shortcut versus a long-term fix.",
+"probes": "Judgement",
+"source": "Amazon HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "How did you handle responsibilities during your internship?",
+"probes": "Ownership",
+"source": "Amazon HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "JWT/auth on resume: Authentication vs authorization; how does JWT work; why bcrypt?",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Razorpay intern HM"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Java/Spring Boot on resume: Java 8 features, exception handling, Spring Boot basics.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Razorpay intern R1"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Go/Python on resume: goroutines, the Python GIL, multithreading.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Setu"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Redis on resume: what you used it for, eviction, caching strategy.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Setu"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "JavaScript on resume: how Promise.all works, or write a polyfill for it.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Series D fintech intern"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "NumPy/OpenCV on resume: why you used them and where in the project.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Infosys DSE"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "SQL on resume: ACID with examples; query the 10th highest salary.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Razorpay intern, Infosys DSE"
+},
+{
+"company_type": "any",
+"round": "resume",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLMs/RAG on resume: basics of RAG and how you use LLMs and AI tools in your work.",
+"probes": "Stack verification: ask how it works, not what it is",
+"source": "Razorpay intern, Infosys"
+},
+{
+"company_type": "startup",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "One medium sliding-window problem: brute force first, then optimise; check the empty-array edge case.",
+"probes": null,
+"source": "Razorpay SDE intern R3"
+},
+{
+"company_type": "startup",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "easy-medium",
+"question": "A binary search problem: explain brute force, optimise, and state the complexity.",
+"probes": null,
+"source": "Series D fintech intern R1"
+},
+{
+"company_type": "startup",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Explain ACID properties with examples.",
+"probes": null,
+"source": "Razorpay intern"
+},
+{
+"company_type": "startup",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Design the API and choose a database for a given scenario; constraints are added as follow-ups.",
+"probes": null,
+"source": "Series D fintech"
+},
+{
+"company_type": "startup",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Design a stock-market-style simulation that is object-oriented and testable.",
+"probes": null,
+"source": "Series D fintech R2"
+},
+{
+"company_type": "startup",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Build a Splitwise clone: classes and DB schema.",
+"probes": null,
+"source": "Setu R1"
+},
+{
+"company_type": "startup",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Here's our current architecture. What's broken, and how would you fix it? Backend is down, team of two, client demo in 3 hours.",
+"probes": null,
+"source": "Startup vs MNC (dev.to)"
+},
+{
+"company_type": "startup",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Design an event-driven architecture for food orders.",
+"probes": null,
+"source": "Setu CTO round"
+},
+{
+"company_type": "startup",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Why do you want to join the company? What interests you in our company?",
+"probes": null,
+"source": "Razorpay intern HM; YC guide"
+},
+{
+"company_type": "startup",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "If a team member proposed a solution you don't agree with, what will you do?",
+"probes": null,
+"source": "Razorpay frontend HM"
+},
+{
+"company_type": "startup",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What motivates you most? Tell me about a time you owned something end to end with ambiguity.",
+"probes": null,
+"source": "Razorpay frontend HM"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Longest Substring Without Repeating Characters",
+"probes": null,
+"source": "Freshworks SSE"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Longest Increasing Subsequence",
+"probes": null,
+"source": "Freshworks SSE"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Merge Two Sorted Lists",
+"probes": null,
+"source": "Freshworks SSE"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Container With Most Water",
+"probes": null,
+"source": "Freshworks SSE"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium-hard",
+"question": "Delete nodes and return forest.",
+"probes": null,
+"source": "Flipkart SDE-2"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium-hard",
+"question": "Book allocation: minimise the maximum pages per student.",
+"probes": null,
+"source": "Flipkart SDE-2"
+},
+{
+"company_type": "midsize",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Wordle feedback function (G/Y/X), then a solver class.",
+"probes": null,
+"source": "Atlassian Backend II"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: billing system with discounts and loyalty points (SOLID).",
+"probes": null,
+"source": "Flipkart SDE-2"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: payment app with cashback (SOLID).",
+"probes": null,
+"source": "Flipkart SDE-2"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: flight management with flights, bookings and seat availability.",
+"probes": null,
+"source": "PhonePe"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: object-oriented rate limiter for one client, then many clients.",
+"probes": null,
+"source": "Atlassian"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: LRU cache.",
+"probes": null,
+"source": "Freshworks R2"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DB schema for IRCTC and SQL queries to find and book seats.",
+"probes": null,
+"source": "Zepto"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "mid",
+"difficulty": null,
+"question": "HLD: design Stack Overflow: schema, SQL vs NoSQL, APIs, search.",
+"probes": null,
+"source": "PhonePe"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "mid",
+"difficulty": null,
+"question": "HLD: one-to-one chat app like WhatsApp.",
+"probes": null,
+"source": "Razorpay SWE"
+},
+{
+"company_type": "midsize",
+"round": "design",
+"role": "any",
+"level": "mid",
+"difficulty": null,
+"question": "HLD: rating and review system.",
+"probes": null,
+"source": "Razorpay SWE"
+},
+{
+"company_type": "midsize",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Fundamentals tied to the candidate's stack: indexing, transactions, caching, concurrency.",
+"probes": null,
+"source": "Freshworks, PhonePe"
+},
+{
+"company_type": "midsize",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "What are your strengths? Tell me about a disagreement with a colleague and how it ended.",
+"probes": null,
+"source": "Flipkart HM, PhonePe HM"
+},
+{
+"company_type": "midsize",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Walk me through your most recent work and what you'd improve.",
+"probes": null,
+"source": "Flipkart HM"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Merge overlapping intervals (greedy).",
+"probes": null,
+"source": "Amazon SDE-1 R2"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "DP on subsequences (e.g. longest common subsequence).",
+"probes": null,
+"source": "Amazon SDE-1 R2"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium-hard",
+"question": "BFS: find the largest number up to n whose adjacent digits differ by 1 (e.g. 121, 210, 343).",
+"probes": null,
+"source": "Amazon SDE-1 R3"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "easy-medium",
+"question": "Design a Min Stack with a clean API.",
+"probes": null,
+"source": "Microsoft SDE-2"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "easy-medium",
+"question": "Remove duplicates from a sorted array variant in O(n) time and O(1) space.",
+"probes": null,
+"source": "Microsoft SDE-2"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Valid parentheses, then generate all valid parentheses.",
+"probes": null,
+"source": "Microsoft SDE-2"
+},
+{
+"company_type": "mnc_product",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "medium",
+"question": "Find the duplicate number using cycle detection.",
+"probes": null,
+"source": "Microsoft SDE-2"
+},
+{
+"company_type": "mnc_product",
+"round": "design",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "LLD: an OOP problem solved with the Factory pattern; immutability, abstraction, edge cases.",
+"probes": null,
+"source": "Microsoft SDE-2 R1"
+},
+{
+"company_type": "mnc_product",
+"round": "design",
+"role": "any",
+"level": "mid",
+"difficulty": null,
+"question": "HLD: distributed LRU cache with O(1) operations, unit tests, scalability and concurrency.",
+"probes": null,
+"source": "Microsoft SDE-2 R3"
+},
+{
+"company_type": "mnc_product",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Tell me about a time you went above and beyond.",
+"probes": null,
+"source": "Amazon SDE-1 R3"
+},
+{
+"company_type": "mnc_product",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Describe a situation where you showed ownership.",
+"probes": null,
+"source": "Amazon SDE-1 R3"
+},
+{
+"company_type": "mnc_product",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Tell me about a time you solved something impactful. How did you show customer obsession and high standards?",
+"probes": null,
+"source": "Amazon SDE-1 HM"
+},
+{
+"company_type": "it_services",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "easy",
+"question": "Write a program to check whether a number is prime.",
+"probes": null,
+"source": "TCS 2025"
+},
+{
+"company_type": "it_services",
+"round": "dsa",
+"role": "any",
+"level": "any",
+"difficulty": "easy",
+"question": "Reverse a string / check a palindrome without library functions.",
+"probes": null,
+"source": "IT-services standard"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Explain polymorphism with a real-world example.",
+"probes": null,
+"source": "TCS, Cognizant"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Explain OOP concepts and SOLID principles.",
+"probes": null,
+"source": "Infosys DSE"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Differences between C++ and Java.",
+"probes": null,
+"source": "TCS 2025"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Normalization and its types.",
+"probes": null,
+"source": "TCS"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Find the 10th highest salary (LIMIT/OFFSET vs DENSE_RANK).",
+"probes": null,
+"source": "Infosys DSE"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "TCP vs UDP.",
+"probes": null,
+"source": "TCS 2025"
+},
+{
+"company_type": "it_services",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Monolith vs microservices: when and why.",
+"probes": null,
+"source": "Infosys DSE"
+},
+{
+"company_type": "it_services",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Why do you want to join us? Are you ready to relocate?",
+"probes": null,
+"source": "TCS 2025"
+},
+{
+"company_type": "it_services",
+"round": "behavioral",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Where do you see yourself in five years? Any backlogs or gaps?",
+"probes": null,
+"source": "TCS 2025"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OS: process vs thread",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OS: deadlock conditions and prevention",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OS: paging and virtual memory",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OS: mutex vs semaphore",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OS: what is a context switch",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: ACID",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: normalization 1NF to BCNF",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: indexing and B-trees",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: joins",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: transactions and isolation levels",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "DBMS: SQL vs NoSQL",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Networks: TCP vs UDP",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Networks: what happens when you type a URL",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Networks: HTTP vs HTTPS",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Networks: how DNS works",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "Networks: REST status codes",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OOP: four pillars with examples",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OOP: overloading vs overriding",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OOP: abstract class vs interface",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OOP: SOLID",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "fundamentals",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "OOP: Factory, Singleton and Observer patterns",
+"probes": null,
+"source": "Standard syllabus"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "Build a UI component live: a form builder with live preview.",
+"probes": null,
+"source": "Postman FE"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "Write a polyfill for Promise.all.",
+"probes": null,
+"source": "Series D fintech"
+},
+{
+"company_type": "any",
+"round": "design",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "Frontend system design: social feed and post-detail screen (RADIO framework).",
+"probes": null,
+"source": "Razorpay FE"
+},
+{
+"company_type": "any",
+"round": "design",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "Design a design system / component library.",
+"probes": null,
+"source": "Postman FE"
+},
+{
+"company_type": "any",
+"round": "domain",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "How the web works: event loop, closures, debounce vs throttle, React reconciliation, Core Web Vitals.",
+"probes": null,
+"source": "Standard"
+},
+{
+"company_type": "any",
+"round": "domain",
+"role": "frontend",
+"level": "any",
+"difficulty": null,
+"question": "What new feature would you add to our product from a frontend perspective? Name three apps whose UX you like and why.",
+"probes": null,
+"source": "Postman"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "backend",
+"level": "any",
+"difficulty": null,
+"question": "Implement a rate limiter class.",
+"probes": null,
+"source": "Atlassian"
+},
+{
+"company_type": "any",
+"round": "design",
+"role": "backend",
+"level": "any",
+"difficulty": null,
+"question": "API design, DB schema, SQL vs NoSQL, event-driven systems.",
+"probes": null,
+"source": "Setu, PhonePe"
+},
+{
+"company_type": "any",
+"round": "domain",
+"role": "backend",
+"level": "any",
+"difficulty": null,
+"question": "Auth/JWT, caching with Redis, concurrency (goroutines, GIL), transactions.",
+"probes": null,
+"source": "Setu, PhonePe"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "fullstack",
+"level": "any",
+"difficulty": null,
+"question": "Add a feature end to end: track apartment views and show counts in the UI.",
+"probes": null,
+"source": "Atlassian"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "data_analyst",
+"level": "any",
+"difficulty": null,
+"question": "SQL: joins, window functions, ranking, subqueries; easy Python.",
+"probes": null,
+"source": "Twitter, Zupee"
+},
+{
+"company_type": "any",
+"round": "design",
+"role": "data_analyst",
+"level": "any",
+"difficulty": null,
+"question": "Metric or case question on a small dataset.",
+"probes": null,
+"source": "Zupee"
+},
+{
+"company_type": "any",
+"round": "dsa",
+"role": "data_engineer",
+"level": "any",
+"difficulty": null,
+"question": "SQL plus DSA: Longest Common Subsequence, Word Break; DataFrame group-by and window functions.",
+"probes": null,
+"source": "BP, Zupee"
+},
+{
+"company_type": "any",
+"round": "design",
+"role": "data_engineer",
+"level": "any",
+"difficulty": null,
+"question": "Data modelling round and pipeline scalability.",
+"probes": null,
+"source": "BP"
+},
+{
+"company_type": "any",
+"round": "domain",
+"role": "any",
+"level": "any",
+"difficulty": null,
+"question": "AI basics: what is RAG, and how do you use AI tools in your work?",
+"probes": null,
+"source": "Razorpay intern, Infosys"
+}
+]
