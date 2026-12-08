@@ -5,6 +5,8 @@ import { useAuth } from "@/lib/client/useAuth";
 import { loadKokoro } from "@/lib/client/tts";
 import { useSession } from "@/lib/store";
 import { buildPlan, totalMinutes } from "@/lib/plan";
+import SlidePill from "@/components/fx/SlidePill";
+import CountUp from "@/components/fx/CountUp";
 import PlanTimeline from "@/components/fx/PlanTimeline";
 import { reducedMotion } from "@/components/fx/motion";
 import { COMPANY_TYPES, LEVELS, ROLES, type CompanyType, type DurationMode, type Level, type ResumeProfile, type Role } from "@/lib/types";
@@ -138,10 +140,11 @@ export default function SetupPage() {
           </div>
           <div>
             <label className="label">Company type</label>
-            <div className="grid grid-cols-2 gap-2">
+            <SlidePill active={companyType} className="grid grid-cols-2 gap-2">
               {COMPANY_TYPES.map((c) => (
                 <button
                   key={c.value}
+                  data-key={c.value}
                   type="button"
                   aria-pressed={companyType === c.value}
                   onClick={() => {
@@ -155,7 +158,7 @@ export default function SetupPage() {
                   <div className="text-xs text-fg-3 group-aria-pressed:text-inverse/70">{c.hint}</div>
                 </button>
               ))}
-            </div>
+            </SlidePill>
           </div>
           <div>
             <label className="label">Job description (optional)</label>
@@ -163,16 +166,16 @@ export default function SetupPage() {
           </div>
           <div>
             <label className="label">Length</label>
-            <div className="flex gap-2">
+            <SlidePill active={duration} className="flex gap-2">
               {(["full", "quick"] as const).map((d) => (
-                <button key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className="choice min-h-[44px] flex-1 p-2 text-sm">
+                <button key={d} data-key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className="choice min-h-[44px] flex-1 p-2 text-sm">
                   {d === "full" ? "Full interview" : "Quick practice (15 min)"}
                 </button>
               ))}
-            </div>
+            </SlidePill>
           </div>
           <div className="rounded-xl border border-line p-4 text-xs text-fg-2">
-            <div className="mb-2 flex justify-between"><span className="eyebrow">Plan</span><span className="tnum font-medium text-fg">{totalMinutes(plan)} min</span></div>
+            <div className="mb-2 flex justify-between"><span className="eyebrow">Plan</span><span className="font-medium text-fg"><CountUp to={totalMinutes(plan)} duration={600} /> min</span></div>
             <div className="mb-3"><PlanTimeline plan={plan} compact /></div>
             <div key={`${companyType}-${level}-${duration}`}>
               {plan.map((p, i) => (

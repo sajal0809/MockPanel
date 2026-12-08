@@ -305,3 +305,39 @@ details[open] > :not(summary) { animation: enter 280ms var(--ease-out) both; }
   .flip-inner, .bar-live, .card-hover, .dropzone { transition: none; }
   .steps-track::before { animation: none; }
 }
+
+/* ---- Motion pass 4: springs, sliding highlight, grow in place ---- */
+:root {
+  --spring: linear(0, 0.034, 0.123, 0.246, 0.386, 0.529, 0.666, 0.789, 0.893, 0.977, 1.041, 1.085, 1.112, 1.124, 1.126, 1.118, 1.105, 1.088, 1.07, 1.053, 1.036, 1.021, 1.009, 0.999, 0.992, 0.988, 0.985, 0.984, 0.984, 0.986, 0.988, 0.99, 0.992, 0.994, 0.996, 0.998, 0.999, 1, 1.001, 1.002, 1);
+  --spring-soft: linear(0, 0.06, 0.2, 0.39, 0.58, 0.74, 0.86, 0.94, 0.99, 1.02, 1.03, 1.03, 1.02, 1.01, 1.005, 1);
+}
+/* springy hovers and presses */
+.card-hover { transition: transform 550ms var(--spring), border-color var(--dur-ui) ease, box-shadow 300ms var(--ease-out); }
+.choice { transition: transform 450ms var(--spring), background-color var(--dur-ui) ease, border-color var(--dur-ui) ease, color var(--dur-ui) ease; }
+.choice:active { transition-duration: 120ms; transition-timing-function: var(--ease-out); }
+.btn-primary, .btn-pop { transition: transform 450ms var(--spring), background-color var(--dur-ui) ease, box-shadow 300ms var(--ease-out); }
+.bar-live { transition: transform 700ms var(--spring-soft); }
+
+/* One pill slides between options instead of each button lighting up */
+.slide-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  border-radius: 10px; background: var(--ink);
+  box-shadow: 0 8px 24px -12px rgba(var(--ink-rgb), 0.8);
+  transition: transform 520ms var(--spring), width 520ms var(--spring), height 520ms var(--spring);
+}
+.slide-pill[data-instant] { transition: none; }
+.slide-group > .choice, .slide-group > .contents > .choice { position: relative; z-index: 1; }
+.slide-group .choice[aria-pressed="true"] { background: transparent; border-color: transparent; animation: none; transform: none; }
+
+/* Expandable cards grow open from where they sit */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 480ms var(--spring-soft), content-visibility 480ms allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+details > summary { transition: color var(--dur-ui) ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-pill, .card-hover, .choice, .btn-primary, .btn-pop, .bar-live { transition: none; }
+  details::details-content { transition: none; }
+}
