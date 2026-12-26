@@ -6,7 +6,8 @@ export type Role =
   | "backend"
   | "fullstack"
   | "data_analyst"
-  | "data_engineer";
+  | "data_engineer"
+  | "embedded";
 export type Round = "intro" | "resume" | "dsa" | "fundamentals" | "design" | "behavioral" | "wrapup";
 export type DurationMode = "full" | "quick";
 
@@ -18,9 +19,9 @@ export const COMPANY_TYPES: { value: CompanyType; label: string; hint: string }[
 ];
 
 export const LEVELS: { value: Level; label: string }[] = [
-  { value: "fresher", label: "Fresher / intern (0-1 yr)" },
-  { value: "junior", label: "Junior (1-2 yrs)" },
-  { value: "mid", label: "Mid (3-5 yrs)" },
+  { value: "fresher", label: "Fresher / intern (0–1 yr)" },
+  { value: "junior", label: "Junior (1–3 yrs)" },
+  { value: "mid", label: "Mid (3–5 yrs)" },
   { value: "senior", label: "Senior (5+ yrs)" },
 ];
 
@@ -31,6 +32,7 @@ export const ROLES: { value: Role; label: string }[] = [
   { value: "fullstack", label: "Full-stack engineer" },
   { value: "data_analyst", label: "Data analyst" },
   { value: "data_engineer", label: "Data engineer" },
+  { value: "embedded", label: "C++ / embedded engineer" },
 ];
 
 export interface ResumeProfile {
@@ -94,6 +96,8 @@ export interface ProctorSummary {
   noFaceSamples: number;
   headMovement: number; // average frame-to-frame head motion (degrees)
   events: ProctorEvent[];
+  camera?: boolean; // camera was turned on (optional)
+  screen?: boolean; // screen was shared (optional)
 }
 
 export interface SkillRating {

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/lib/store";
 import ReportView from "@/components/ReportView";
+import FeedbackBox from "@/components/FeedbackBox";
 
 export default function GuestReport() {
   const s = useSession();
@@ -21,6 +22,7 @@ export default function GuestReport() {
         Guest report: it isn't saved anywhere. Use Download PDF to keep a copy, or <Link className="link" href="/login">sign up</Link> to save future interviews.
       </p>
       <ReportView report={s.report} setup={s.setup} messages={s.messages} />
+      <FeedbackBox id={String(s.interviewId ?? s.startedAt ?? "guest")} score={s.report.interviewScore} />
     </>
   );
 }

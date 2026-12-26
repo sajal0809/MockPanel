@@ -32,6 +32,7 @@ export async function POST(req: Request) {
       system: "You write function stubs and hidden test harnesses for coding interview problems. Keep the same function name (adapted to the language's conventions), parameters and return type as the original stub.",
       prompt: `Language: ${NAMES[b.language]}\n\nProblem:\n${b.problem}\n\n${b.fromStub ? `Original stub (${b.fromLanguage}):\n${b.fromStub}` : ""}`,
       temperature: 0.2,
+      timeoutMs: 15_000,
     });
     return NextResponse.json(data);
   } catch (e) {

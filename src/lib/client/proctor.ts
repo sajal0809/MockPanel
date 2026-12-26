@@ -44,7 +44,6 @@ async function quietlyAsync<T>(fn: () => Promise<T>): Promise<T> {
 
 interface Opts {
   video: HTMLVideoElement; // camera preview
-  screen: MediaStream;
   isCoding: () => boolean; // looking down at the keyboard is fine while coding
   elapsed: () => number; // seconds since interview start
   onEvent?: (e: ProctorEvent) => void;
@@ -103,8 +102,12 @@ export class Proctor {
     this.ready = true;
   }
 
-  start() {
+  private screenOn = false;
+
+  /** Starts the checks. Screen share is optional; without it that check is simply skipped. */
+  start(screen?: MediaStream | null) {
     this.startedAt = performance.now();
+    this.screenOn = !!screen;
     this.timer = setInterval(() => this.sample(), 250);
     const on = <K extends keyof DocumentEventMap>(t: K, fn: (e: DocumentEventMap[K]) => void) => {
       document.addEventListener(t, fn, true);
@@ -132,7 +135,7 @@ export class Proctor {
       const len = e.clipboardData?.getData("text")?.length ?? 0;
       this.push({ type: "paste", at: this.o.elapsed(), detail: `${len} characters pasted` });
     });
-    for (const t of this.o.screen.getVideoTracks()) {
+    for (const t of screen?.getVideoTracks() ?? []) {
       const fn = () => this.push({ type: "screen_share_stopped", at: this.o.elapsed() });
       t.addEventListener("ended", fn);
       this.cleanup.push(() => t.removeEventListener("ended", fn));
@@ -254,6 +257,8 @@ export class Proctor {
       noFaceSamples: this.noFaceSamples,
       headMovement: this.movementN ? Math.round((this.movementSum / this.movementN) * 100) / 100 : 0,
       events: this.events,
+      camera: !!(this.o.video.srcObject as MediaStream | null)?.getVideoTracks().length,
+      screen: this.screenOn,
     };
   }
 

@@ -42,6 +42,7 @@ export async function POST(req: Request) {
         "You extract structured data from resumes. Only use information present in the resume. Keep descriptions short.",
       prompt: `Resume:\n"""\n${text.slice(0, 20000)}\n"""`,
       temperature: 0.1,
+      timeoutMs: 30_000,
     });
     return NextResponse.json({ text: text.slice(0, 20000), profile });
   } catch (e) {

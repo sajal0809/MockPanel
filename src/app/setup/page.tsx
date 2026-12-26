@@ -7,6 +7,7 @@ import { useSession } from "@/lib/store";
 import { buildPlan, totalMinutes } from "@/lib/plan";
 import SlidePill from "@/components/fx/SlidePill";
 import CountUp from "@/components/fx/CountUp";
+import { claimInterview, limitMessage, usageStatus, type UsageStatus } from "@/lib/client/usage";
 import PlanTimeline from "@/components/fx/PlanTimeline";
 import { reducedMotion } from "@/components/fx/motion";
 import { COMPANY_TYPES, LEVELS, ROLES, type CompanyType, type DurationMode, type Level, type ResumeProfile, type Role } from "@/lib/types";
@@ -25,15 +26,24 @@ export default function SetupPage() {
   const [level, setLevel] = useState<Level>("fresher");
   const [companyType, setCompanyType] = useState<CompanyType>("startup");
   const [jd, setJd] = useState("");
-  const [duration, setDuration] = useState<DurationMode>("full");
+  const [duration, setDuration] = useState<DurationMode>("quick");
   const [drag, setDrag] = useState(false);
   const continueRef = useRef<HTMLButtonElement>(null);
+  const [usage, setUsage] = useState<UsageStatus | null>(null);
+  const [claiming, setClaiming] = useState(false);
+  const blocked = !!usage && !usage.ok;
 
   useEffect(() => {
     setGuest(new URLSearchParams(location.search).get("guest") === "1");
     // Start loading the interviewer's voice now so it's ready by the permissions step.
     loadKokoro();
   }, []);
+
+  // Daily limit: check before the candidate spends time on the form.
+  useEffect(() => {
+    if (loading) return;
+    usageStatus().then(setUsage);
+  }, [loading, user]);
 
   async function parse(f: File) {
     if (f.size > 4 * 1024 * 1024) {
@@ -53,7 +63,7 @@ export default function SetupPage() {
       setProfile(data.profile);
       setResumeText(data.text);
       const yrs = data.profile?.yearsOfExperience ?? 0;
-      setLevel(yrs >= 5 ? "senior" : yrs >= 3 ? "mid" : yrs >= 1 ? "junior" : "fresher");
+      setLevel(yrs >= 5 ? "senior" : yrs > 3 ? "mid" : yrs >= 1 ? "junior" : "fresher");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Couldn't read the resume");
     } finally {
@@ -64,8 +74,15 @@ export default function SetupPage() {
   const setup = { role, level, companyType, jobDescription: jd.trim() || undefined, duration };
   const plan = buildPlan(setup);
 
-  function start() {
-    if (!profile || !file) return;
+  async function start() {
+    if (!profile || !file || claiming) return;
+    setClaiming(true);
+    const claim = await claimInterview();
+    setClaiming(false);
+    if (claim && !claim.ok) {
+      setUsage(claim);
+      return;
+    }
     session.reset();
     session.set({ setup, profile, resumeText, resumeFileName: file.name, plan });
     // keep the file in memory for upload after login users start (guest: never uploaded)
@@ -96,6 +113,7 @@ export default function SetupPage() {
         {user ? "This interview will be saved to your dashboard." : "Guest mode: nothing is saved. Download your report at the end."}
       </p>
 
+      {blocked && usage && <div className="enter mb-6 rounded-xl border border-warn/50 bg-surface p-4 text-sm text-warn">{limitMessage(usage)}</div>}
       <div className="grid gap-6 md:grid-cols-2">
         <div className="card enter enter-2 self-start">
           <h2 className="mb-4 flex items-baseline gap-3 text-lg font-semibold tracking-[-0.01em]"><span className="eyebrow">01</span>Your resume</h2>
@@ -126,6 +144,16 @@ export default function SetupPage() {
 
         <div className="card enter enter-3 space-y-5">
           <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-[-0.01em]"><span className="eyebrow">02</span>The interview</h2>
+          <div>
+            <label className="label">Length</label>
+            <SlidePill active={duration} className="flex gap-2">
+              {(["quick", "full"] as const).map((d) => (
+                <button key={d} data-key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className="choice min-h-[44px] flex-1 p-2 text-sm">
+                  {d === "full" ? "Full interview (45–60 min)" : "Quick practice (15 min)"}
+                </button>
+              ))}
+            </SlidePill>
+          </div>
           <div>
             <label className="label">Role</label>
             <select className="input" value={role} onChange={(e) => setRole(e.target.value as Role)}>
@@ -164,16 +192,6 @@ export default function SetupPage() {
             <label className="label">Job description (optional)</label>
             <textarea className="input h-24" placeholder="Paste the JD to tailor questions and the resume score" value={jd} onChange={(e) => setJd(e.target.value)} />
           </div>
-          <div>
-            <label className="label">Length</label>
-            <SlidePill active={duration} className="flex gap-2">
-              {(["full", "quick"] as const).map((d) => (
-                <button key={d} data-key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className="choice min-h-[44px] flex-1 p-2 text-sm">
-                  {d === "full" ? "Full interview" : "Quick practice (15 min)"}
-                </button>
-              ))}
-            </SlidePill>
-          </div>
           <div className="rounded-xl border border-line p-4 text-xs text-fg-2">
             <div className="mb-2 flex justify-between"><span className="eyebrow">Plan</span><span className="font-medium text-fg"><CountUp to={totalMinutes(plan)} duration={600} /> min</span></div>
             <div className="mb-3"><PlanTimeline plan={plan} compact /></div>
@@ -186,9 +204,14 @@ export default function SetupPage() {
         </div>
       </div>
 
-      <div className="mt-6 flex justify-end">
-        <button ref={continueRef} className="btn-primary btn-lg" disabled={!profile || parsing} onClick={start}>
-          Continue to permissions
+      <div className="mt-6 flex flex-wrap items-center justify-end gap-4">
+        {usage && (
+          <p className={`text-sm ${blocked ? "text-warn" : "text-fg-3"}`}>
+            {blocked ? limitMessage(usage) : `${usage.mineLeft} free interview${usage.mineLeft === 1 ? "" : "s"} left for you today.`}
+          </p>
+        )}
+        <button ref={continueRef} className="btn-primary btn-lg" disabled={!profile || parsing || blocked || claiming} onClick={start}>
+          {claiming ? "Checking..." : "Continue to permissions"}
         </button>
       </div>
     </div>

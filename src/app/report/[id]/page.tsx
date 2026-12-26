@@ -3,6 +3,7 @@ import { use, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useSession } from "@/lib/store";
 import ReportView from "@/components/ReportView";
+import FeedbackBox from "@/components/FeedbackBox";
 import type { ChatMessage, Report, Setup } from "@/lib/types";
 
 interface Row {
@@ -37,11 +38,14 @@ export default function SavedReport({ params }: { params: Promise<{ id: string }
   if (!row) return <div className="p-16 text-center text-fg-3">Loading report...</div>;
   if (!row.report) return <div className="p-16 text-center text-fg-2">This interview didn't finish, so there's no report.</div>;
   return (
+    <>
     <ReportView
       report={row.report}
       setup={{ role: row.role, level: row.level, companyType: row.company_type, duration: "full" }}
       messages={row.transcript}
       createdAt={row.created_at}
     />
+    <FeedbackBox id={id} score={row.report.interviewScore} />
+    </>
   );
 }

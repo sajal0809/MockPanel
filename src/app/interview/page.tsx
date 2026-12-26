@@ -8,6 +8,7 @@ import { segmentAt, totalMinutes } from "@/lib/plan";
 import { Listener, type ListenerState } from "@/lib/client/stt";
 import { VOICES, kokoroCached, kokoroReady, loadKokoro, onVoiceStage, prefetchSpeech, speak, stopSpeaking, unlockAudio } from "@/lib/client/tts";
 import { Proctor } from "@/lib/client/proctor";
+import { logEvent } from "@/lib/client/usage";
 import CodePanel, { STARTERS, prefetchStubs, type CodeState } from "@/components/CodePanel";
 import type { ChatMessage } from "@/lib/types";
 
@@ -140,20 +141,29 @@ export default function InterviewPage() {
       setScreen(st);
       st.getVideoTracks()[0].addEventListener("ended", () => setScreenLive(false));
     } catch {
-      setPermError("Screen sharing was blocked. It's required to start the interview.");
+      setPermError("Screen sharing was cancelled. That's fine: it's optional, you can start without it.");
     }
   }
 
-  async function shareCamMic() {
+  const AUDIO = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  async function shareMic() {
     setPermError(null);
     try {
-      const st = await navigator.mediaDevices.getUserMedia({
-        video: { width: 640, height: 480, facingMode: "user" },
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
-      setCam(st);
+      const st = await navigator.mediaDevices.getUserMedia({ audio: AUDIO });
+      setCam((c) => new MediaStream([...st.getAudioTracks(), ...(c?.getVideoTracks() ?? [])]));
     } catch {
-      setPermError("Camera and microphone access was blocked. Both are required. Allow them in the browser's address bar and try again.");
+      setPermError("Microphone access was blocked. Aria needs your mic to hear you. Allow it in the browser's address bar and try again.");
+    }
+  }
+
+  async function shareCamera() {
+    setPermError(null);
+    try {
+      const needMic = !cam?.getAudioTracks().length;
+      const st = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" }, audio: needMic ? AUDIO : false });
+      setCam((c) => new MediaStream([...(needMic ? st.getAudioTracks() : c?.getAudioTracks() ?? []), ...st.getVideoTracks()]));
+    } catch {
+      setPermError("Camera access was blocked. That's fine: the camera is optional, you can start without it.");
     }
   }
 
@@ -170,33 +180,40 @@ export default function InterviewPage() {
     loadKokoro((p) => setVoiceLoad(p)).then((k) => setVoiceLoad(k ? "ready" : "failed"));
   }, [natural, voiceLoad]);
 
+  const hasMic = !!cam?.getAudioTracks().length;
+  const hasVideo = !!cam?.getVideoTracks().length;
+  const pvRef = useRef<HTMLVideoElement | null>(null);
+  const proctorInit = useRef(false);
   useEffect(() => {
-    if (!cam || !screen || proctor.current) return;
-    const pv = document.createElement("video");
-    pv.muted = true;
-    pv.playsInline = true;
+    if (!cam) return;
+    if (!proctor.current) {
+      const pv = document.createElement("video");
+      pv.muted = true;
+      pv.playsInline = true;
+      // keep it in the page (invisible) so the browser keeps decoding frames
+      pv.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;";
+      document.body.appendChild(pv);
+      pvRef.current = pv;
+      proctor.current = new Proctor({ video: pv, isCoding: () => codeOpenRef.current, elapsed });
+    }
+    const pv = pvRef.current!;
     pv.srcObject = cam;
-    // keep it in the page (invisible) so the browser keeps decoding frames
-    pv.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;";
-    document.body.appendChild(pv);
     pv.play().catch(() => {});
-    const p = new Proctor({
-      video: pv,
-      screen,
-      isCoding: () => codeOpenRef.current,
-      elapsed,
-    });
-    proctor.current = p;
-    p.init()
-      .then(() => setProctorReady("ready"))
-      .catch((e) => {
-        console.warn("[proctor] init failed", e);
-        setProctorReady("failed");
-      });
-  }, [cam, screen, elapsed]);
+    // Face tracking only loads when the (optional) camera is on.
+    if (hasVideo && !proctorInit.current) {
+      proctorInit.current = true;
+      proctor.current
+        .init()
+        .then(() => setProctorReady("ready"))
+        .catch((e) => {
+          console.warn("[proctor] init failed", e);
+          setProctorReady("failed");
+        });
+    }
+  }, [cam, hasVideo, elapsed]);
 
-  const allGranted = !!screen && !!cam && consent;
-  const missing = [!screen && "share your screen", !cam && "allow camera & mic", !consent && "tick the consent box"].filter(Boolean);
+  const allGranted = hasMic && consent;
+  const missing = [!hasMic && "turn on your microphone", !consent && "tick the consent box"].filter(Boolean);
 
   // ---------- interview loop ----------
   // Speculative turn: while the candidate pauses, ask for Aria's reply to what they've said so far.
@@ -395,13 +412,10 @@ export default function InterviewPage() {
   async function begin() {
     step("Start clicked");
     if (starting) return step("Already starting…");
-    if (!screen) return setStartError("Screen sharing isn't on. Click \"Share screen\" and pick your entire screen.");
-    if (!cam) return setStartError("Camera and microphone aren't on. Click \"Allow camera & mic\".");
+    if (!cam || !hasMic) return setStartError("Your microphone isn't on. Click \"Turn on mic\".");
     if (!consent) return setStartError("Please tick the consent box first.");
-    if (screen.getVideoTracks()[0]?.readyState === "ended") {
-      setScreen(null);
-      return setStartError("Screen sharing stopped. Click \"Share screen\" again.");
-    }
+    const liveScreen = screen && screen.getVideoTracks()[0]?.readyState !== "ended" ? screen : null;
+    if (screen && !liveScreen) setScreen(null);
     setStarting(true);
     setStartError(null);
     try {
@@ -416,7 +430,10 @@ export default function InterviewPage() {
     } catch {}
     try {
       const st = useSession.getState();
-      if (!st.startedAt) st.set({ startedAt: Date.now() });
+      if (!st.startedAt) {
+        st.set({ startedAt: Date.now() });
+        logEvent("start");
+      }
       saveInterviewRow();
       step("Starting microphone");
       listener.current = new Listener({
@@ -436,7 +453,7 @@ export default function InterviewPage() {
         },
       });
       try {
-        proctor.current?.start();
+        proctor.current?.start(liveScreen);
       } catch (e) {
         console.warn("[proctor] start failed; continuing without it", e);
       }
@@ -677,6 +694,7 @@ export default function InterviewPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       st.set({ report: data.report });
+      logEvent("finish");
       if (st.interviewId) {
         const saved = await supabase()
           .from("interviews")
@@ -744,16 +762,17 @@ export default function InterviewPage() {
       <div className="container-x max-w-5xl pt-12 pb-16">
         <p className="eyebrow enter">Step 2 of 2</p>
         <h1 className="enter mt-3 mb-2 text-[clamp(24px,2.8vw,32px)] font-semibold leading-[1.05] tracking-[-0.035em]">Before we start</h1>
-        <p className="enter enter-2 mb-10 text-fg-2">The interview starts only when your full screen, camera and microphone are all shared.</p>
+        <p className="enter enter-2 mb-10 text-fg-2">Only your microphone is needed. Camera and screen share are optional: they only feed the integrity part of your report, and nothing is recorded.</p>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="card enter enter-2 space-y-4">
-            <Step done={!!screen} title="1. Share your entire screen" onClick={() => { unlockAudio(); shareScreen(); }} button="Share screen" />
-            <Step done={!!cam} title="2. Turn on camera and microphone" onClick={() => { unlockAudio(); shareCamMic(); }} button="Allow camera & mic" />
+            <Step done={hasMic} title="1. Turn on your microphone" onClick={() => { unlockAudio(); shareMic(); }} button="Turn on mic" />
+            <Step done={hasVideo} optional title="2. Turn on your camera" onClick={() => { unlockAudio(); shareCamera(); }} button="Turn on camera" />
+            <Step done={!!screen} optional title="3. Share your entire screen" onClick={() => { unlockAudio(); shareScreen(); }} button="Share screen" />
             <label className="flex items-start gap-3 rounded-xl border border-line p-3 text-sm">
               <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--ink)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span className="text-fg">
-                I agree that my camera, microphone and screen activity are monitored during this mock interview. Eye and face tracking,
-                tab switches, full-screen exits, copy/paste and background voices are analysed in my browser and summarised in my report.
+                I agree that this practice interview notes tab switches, full-screen exits, copy/paste and background voices, and, if I turn
+                them on, eye and face tracking from my camera and my screen share. These are checked in my browser and summarised in my report.
                 {user ? " The report is saved to my account." : " As a guest, nothing is stored on the server."}
               </span>
             </label>
@@ -797,13 +816,16 @@ export default function InterviewPage() {
             {startLog.length > 0 && <p className="text-xs text-fg-3">{startLog.join(" → ")}</p>}
             {pageError && <p className="text-xs text-bad">Page error: {pageError}</p>}
             {!allGranted && <p className="text-xs text-warn">To start: {missing.join(", ")}.</p>}
-            {screen && cam && proctorReady === "loading" && <p className="text-xs text-fg-3">Loading face tracking...</p>}
-            {proctorReady === "failed" && <p className="text-xs text-warn">Face tracking couldn't load on this device; other checks still run.</p>}
+            {hasVideo && proctorReady === "loading" && <p className="text-xs text-fg-3">Loading face tracking...</p>}
+            {hasVideo && proctorReady === "failed" && <p className="text-xs text-warn">Face tracking couldn't load on this device; other checks still run.</p>}
           </div>
           <div className="card enter enter-3 space-y-4">
-            <video ref={videoRef} autoPlay muted playsInline className="aspect-video w-full rounded-xl bg-deep object-cover [transform:scaleX(-1)]" />
+            <div className="relative">
+              <video ref={videoRef} autoPlay muted playsInline className={`aspect-video w-full rounded-xl bg-deep object-cover [transform:scaleX(-1)] ${hasVideo ? "" : "invisible"}`} />
+              {!hasVideo && <div className="absolute inset-0 grid place-items-center rounded-xl bg-deep text-sm text-fg-3">Camera off (optional)</div>}
+            </div>
             <ul className="list-disc space-y-1 pl-5 text-sm text-fg-2">
-              <li>Sit in a quiet, well-lit room and keep your face in view.</li>
+              <li>Sit in a quiet room. If your camera is on, keep your face in view.</li>
               <li>If your mic isn't working, just start typing and an answer box will open.</li>
               <li>Just talk, like a video call. When you pause for about three seconds, your answer is sent automatically.</li>
               <li>The code editor opens after Aria presents a coding problem. Use Run to test your code and Submit when you're done.</li>
@@ -889,7 +911,12 @@ export default function InterviewPage() {
             </div>
             {/* candidate tile */}
             <div className={`relative overflow-hidden rounded-2xl border-2 bg-deep transition-[border-color] duration-200 ${youTalking ? "border-ink" : "border-transparent"}`}>
-              <video ref={videoRef} autoPlay muted playsInline className="h-full w-full object-cover [transform:scaleX(-1)]" />
+              <video ref={videoRef} autoPlay muted playsInline className={`h-full w-full object-cover [transform:scaleX(-1)] ${hasVideo ? "" : "invisible"}`} />
+              {!hasVideo && (
+                <div className="absolute inset-0 grid place-items-center">
+                  <div className="grid h-24 w-24 place-items-center rounded-full bg-surface-alt text-2xl font-semibold text-fg-2">{(s.profile?.name ?? "You").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</div>
+                </div>
+              )}
               <div className="absolute bottom-3 left-4 flex items-center gap-2 rounded-md bg-black/60 px-2 py-1 text-xs text-inverse">
                 You
                 <span aria-hidden="true" className="h-1 w-16 overflow-hidden rounded-full bg-inverse/25">
@@ -995,17 +1022,17 @@ function confirmEnd(finish: () => void) {
   });
 }
 
-function Step({ done, title, onClick, button }: { done: boolean; title: string; onClick: () => void; button: string }) {
+function Step({ done, title, onClick, button, optional }: { done: boolean; title: string; onClick: () => void; button: string; optional?: boolean }) {
   return (
     <div className={`flex min-h-[60px] items-center justify-between rounded-xl border p-3 transition-colors duration-200 ${done ? "border-line-strong" : "border-line"}`}>
-      <span className="text-sm">{title}</span>
+      <span className="text-sm">{title}{optional && <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-[11px] text-fg-3">Optional</span>}</span>
       {done ? (
         <span className="flex items-center gap-1.5 text-sm font-medium">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           Done
         </span>
       ) : (
-        <button className="btn-primary" onClick={onClick}>{button}</button>
+        <button className={optional ? "btn-ghost" : "btn-primary"} onClick={onClick}>{button}</button>
       )}
     </div>
   );

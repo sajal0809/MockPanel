@@ -12,7 +12,8 @@ const BASE: Record<CompanyType, Mins> = {
 
 const ORDER: Round[] = ["intro", "resume", "dsa", "fundamentals", "design", "behavioral", "wrapup"];
 
-function designLabel(level: Level, ct: CompanyType) {
+function designLabel(level: Level, ct: CompanyType, role?: Role) {
+  if (role === "embedded") return "Embedded system design";
   if (ct === "startup") return "Practical design";
   if (level === "fresher" || level === "junior") return "Low-level design (LLD)";
   return "System design (LLD + HLD)";
@@ -22,6 +23,7 @@ function dsaLabel(role: Role) {
   if (role === "frontend") return "Coding (UI / JavaScript)";
   if (role === "data_analyst") return "SQL and data problem";
   if (role === "data_engineer") return "SQL + DSA";
+  if (role === "embedded") return "Coding in C/C++";
   return "Coding / DSA";
 }
 
@@ -80,9 +82,9 @@ function titleFor(round: Round, setup: Setup): string {
     case "dsa":
       return dsaLabel(setup.role);
     case "fundamentals":
-      return "CS fundamentals";
+      return setup.role === "embedded" ? "C++ and embedded fundamentals" : "CS fundamentals";
     case "design":
-      return designLabel(setup.level, setup.companyType);
+      return designLabel(setup.level, setup.companyType, setup.role);
     case "behavioral":
       return setup.companyType === "it_services" ? "HR round" : "Behavioural / culture fit";
     case "wrapup":
@@ -98,10 +100,14 @@ function guidanceFor(round: Round, setup: Setup): string {
     case "resume":
       return "Go deep on the 1-2 strongest projects and any work experience from the resume: end-to-end walkthrough, architecture, why tech A over B, hardest bug, exact personal contribution vs team, testing and scale, what they'd change. Verify each important tech-stack item by asking HOW it works, not what it is. If they say 'we', ask what they personally did. If vague, ask for a number.";
     case "dsa":
-      return `Ask ${ct === "mnc_product" ? "two coding problems (one after the other, if time allows)" : "one coding problem"} of ${DIFFICULTY[setup.level]} difficulty${ct === "it_services" ? " (keep it easy, e.g. a simple program)" : ""}. Open the code editor (set openCodeEditor true and give a clear codingPrompt with an example input/output). Ask for the brute-force approach first, then optimise, then ask for time and space complexity and edge cases. Do not give the solution. Give small hints only if they are stuck for long.`;
+      return `Ask ${ct === "mnc_product" ? "two coding problems (one after the other, if time allows)" : "one coding problem"} of ${DIFFICULTY[setup.level]} difficulty${ct === "it_services" ? " (keep it easy, e.g. a simple program)" : ""}${setup.role === "embedded" ? " suited to C/C++ embedded work (bit manipulation, ring buffer, parsing a byte stream, string or array handling without the STL, memory-safe pointer code). Set codeLanguage to cpp" : ""}. Open the code editor (set openCodeEditor true and give a clear codingPrompt with an example input/output). Ask for the brute-force approach first, then optimise, then ask for time and space complexity and edge cases. Do not give the solution. Give small hints only if they are stuck for long.`;
     case "fundamentals":
+      if (setup.role === "embedded")
+        return "Ask C/C++ and embedded fundamentals, one at a time: pointers and memory layout, stack vs heap, volatile and const, RAII and smart pointers, virtual functions and their cost, interrupts and ISRs, RTOS tasks/mutexes/priority inversion, bit manipulation and registers, UART/SPI/I2C basics, and debugging on hardware. Follow up by asking for an example from their own projects.";
       return `Ask CS fundamentals questions (OS, DBMS, networks, OOP)${ct === "midsize" ? " tied to the candidate's own stack" : ""}. One concept at a time, then a follow-up asking for an example from their own work.`;
     case "design":
+      if (setup.role === "embedded")
+        return "Ask one embedded design problem sized to their level (e.g. a ring buffer driver for UART, firmware for a low-power sensor node, a hardware abstraction layer, a bootloader with safe updates). Probe memory and timing limits, interrupts vs polling, error handling and testing on hardware.";
       if (ct === "startup")
         return "Ask one light, practical design scenario (e.g. API + database choice for a feature, or 'backend is down, team of two, demo in 3 hours'). Add one constraint as a follow-up.";
       return setup.level === "fresher" || setup.level === "junior"

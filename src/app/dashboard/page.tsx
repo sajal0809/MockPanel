@@ -21,6 +21,7 @@ interface Row {
   integrity_score: number | null;
   weightedAverage: number | null;
   status: string;
+  resume_path?: string | null;
 }
 
 export default function Dashboard() {
@@ -36,11 +37,21 @@ export default function Dashboard() {
     }
     supabase()
       .from("interviews")
-      .select("id, created_at, role, level, company_type, interview_score, resume_score, integrity_score, report->weightedAverage, status")
+      .select("id, created_at, role, level, company_type, interview_score, resume_score, integrity_score, report->weightedAverage, status, resume_path")
       .order("created_at", { ascending: false })
       .limit(100)
       .then(({ data }) => setRows((data as Row[]) ?? []));
   }, [user, loading, router]);
+
+  const [armed, setArmed] = useState<string | null>(null);
+  async function remove(r: Row) {
+    if (armed !== r.id) return setArmed(r.id);
+    const sb = supabase();
+    if (r.resume_path) await sb.storage.from("resumes").remove([r.resume_path]);
+    const { error } = await sb.from("interviews").delete().eq("id", r.id);
+    if (!error) setRows((rs) => (rs ?? []).filter((x) => x.id !== r.id));
+    setArmed(null);
+  }
 
   const done = (rows ?? []).filter((r) => r.status === "completed");
   const trend = [...done].reverse().map((r, i) => ({ n: i + 1, Interview: r.interview_score, Resume: r.resume_score }));
@@ -97,7 +108,12 @@ export default function Dashboard() {
                     <td className="tnum">{r.resume_score ?? "-"}</td>
                     <td className="tnum">{r.integrity_score ?? "-"}</td>
                     <td className="tnum">{r.weightedAverage != null ? `${Number(r.weightedAverage).toFixed(2)}/5` : r.status === "in_progress" ? "Not finished" : "-"}</td>
-                    <td>{r.status === "completed" && <Link className="link" href={`/report/${r.id}`}>View</Link>}</td>
+                    <td className="whitespace-nowrap pr-4">
+                      {r.status === "completed" && <Link className="link" href={`/report/${r.id}`}>View</Link>}
+                      <button onClick={() => remove(r)} onBlur={() => setArmed(null)} className="ml-3 text-xs text-fg-3 hover:text-bad" aria-label="Delete this interview and its resume file">
+                        {armed === r.id ? "Click again to delete" : "Delete"}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

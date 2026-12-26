@@ -97,7 +97,11 @@ export function computeIntegrity(s: ProctorSummary | null | undefined): Integrit
     steadiness,
     flags,
     eyeContactPct: tracked ? eyeContactPct : -1,
-    note: !tracked
+    note: s.camera === false && s.screen === false
+      ? `Camera and screen share were off (both are optional), so only browser checks such as tab switches and copy/paste ran.${flags.length ? " The items below were higher than usual." : ""}`
+      : s.camera === false
+      ? `Camera was off (it's optional), so eye contact, posture and face checks weren't run.${flags.length ? " The items below were higher than usual." : ""}`
+      : !tracked
       ? "Face tracking couldn't run on this device, so eye contact and posture weren't measured. Browser checks still ran."
       : flags.length
       ? "These items were higher than usual for an interview. They are for review only: looking away to think, or a noisy room, can trigger them."

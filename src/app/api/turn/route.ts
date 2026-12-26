@@ -28,6 +28,7 @@ const ROLE_LABEL: Record<string, string> = {
   fullstack: "Full-stack Engineer",
   data_analyst: "Data Analyst",
   data_engineer: "Data Engineer",
+  embedded: "C++ / Embedded Software Engineer",
 };
 
 function fmt(sec: number) {

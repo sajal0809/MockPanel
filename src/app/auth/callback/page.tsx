@@ -17,5 +17,5 @@ export default function Callback() {
       router.replace("/dashboard");
     })();
   }, [router]);
-  return <div className="p-10 text-center text-white/70">{err ?? "Signing you in..."}</div>;
+  return <div className="p-10 text-center text-fg-2">{err ?? "Signing you in..."}</div>;
 }

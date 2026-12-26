@@ -12,7 +12,7 @@ const groq = createGroq({ apiKey: process.env.GROQ_API_KEY });
 // "smart" for the final report, where quality matters more than speed.
 const MODELS = {
   fast: {
-    google: [process.env.GEMINI_FAST_MODEL || "gemini-flash-lite-latest", process.env.GEMINI_FAST_FALLBACK || "gemini-3.1-flash-lite"],
+    google: [process.env.GEMINI_FAST_MODEL || "gemini-flash-lite-latest", process.env.GEMINI_FAST_FALLBACK || "gemini-3.1-flash-lite", process.env.GEMINI_SMART_MODEL || "gemini-3.5-flash"],
     groq: [process.env.GROQ_MODEL || "openai/gpt-oss-120b", process.env.GROQ_FALLBACK_MODEL || "openai/gpt-oss-20b"],
     timeoutMs: 8_000,
     hedgeMs: 1_800, // if a model hasn't answered by then, start the next one in parallel and take whichever is first
@@ -49,9 +49,11 @@ export async function generateStructured<S extends z.ZodType>(opts: {
   prompt?: string;
   temperature?: number;
   tier?: Tier;
+  /** per-model timeout override, e.g. longer for resume parsing */
+  timeoutMs?: number;
 }): Promise<{ data: z.infer<S>; model: string }> {
   const tier = opts.tier ?? "fast";
-  const cfg = MODELS[tier];
+  const cfg = { ...MODELS[tier], ...(opts.timeoutMs ? { timeoutMs: opts.timeoutMs, hedgeMs: Math.max(MODELS[tier].hedgeMs, opts.timeoutMs / 3) } : {}) };
   const chain = modelChain(tier);
   const errors: string[] = [];
   const controllers: AbortController[] = [];

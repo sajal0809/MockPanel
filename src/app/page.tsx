@@ -49,9 +49,9 @@ export default function Home() {
                   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </Link>
               </Magnetic>
-              <Link href="/login" className="btn-ghost btn-lg">Sign up to save history</Link>
+              <Link href="/sample-report" className="btn-ghost btn-lg">See a sample report</Link>
             </div>
-            <p className="enter enter-4 mt-4 text-sm text-fg-3">No account needed. Works best in Chrome or Edge on a laptop.</p>
+            <p className="enter enter-4 mt-4 text-sm text-fg-3">No account needed. 15 minutes by default. Works best in Chrome or Edge on a laptop.</p>
           </div>
           <div className="enter enter-3 md:col-span-5 md:self-end">
             <Tilt className="rounded-xl" max={5}>
@@ -207,12 +207,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <footer className="border-t border-line">
-        <div className="container-x flex h-16 items-center justify-between text-sm text-fg-3">
-          <span>MockPanel</span>
-          <span>Free AI mock interviews</span>
-        </div>
-      </footer>
     </div>
   );
 }
